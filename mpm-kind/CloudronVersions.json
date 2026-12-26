@@ -2072,6 +2072,43 @@
             "creationDate": "Tue, 15 Dec 2026 21:29:40 GMT",
             "ts": "Tue, 15 Dec 2026 21:29:40 GMT",
             "publishState": "published"
+        },
+        "0.5.2": {
+            "manifest": {
+                "manifestVersion": 2,
+                "id": "com.finbook.mpm-kind",
+                "title": "MPM Kind",
+                "version": "0.5.2",
+                "httpPort": 8000,
+                "healthCheckPath": "/healthz",
+                "memoryLimit": 1610612736,
+                "addons": {
+                    "postgresql": {},
+                    "localstorage": {},
+                    "proxyAuth": {}
+                },
+                "tagline": "Kind von mpm",
+                "website": "https://mpm.cloudron.van-rickelen.com",
+                "iconUrl": "https://raw.githubusercontent.com/ernesta-jbl/mpm-kind-cloudron-versions/main/mpm-kind/icon.png",
+                "packagerName": "Boris van Rickelen",
+                "packagerUrl": "https://mpm.cloudron.van-rickelen.com",
+                "minBoxVersion": "10.1.0",
+                "description": "mpm in der Rolle Kind: zieht Freigaben und Zielgewichte von der Mutter und handelt das Broker-Konto des Betreibers.\n",
+                "changelog": "* Neu (Takt, #772): Zwischen 09:00 und 09:59 UTC läuft das Kind an jedem Tag jede Minute, sonst wie bisher. Neue Gewichte von `yolo_produkt` kommen damit ohne die bisherige Wartezeit von bis zu fünf Minuten an.\n* Neu (Dashboard, #742): Jede Seite zeigt unten die laufende Version von mpm.\n* Fix (Order-Abgleich, #560): Ein einzelnes Instrument, das nicht gehandelt werden kann, beendet den Order-Lauf nicht mehr. Ohne brauchbaren Geld- und Briefkurs fällt nur dieses Instrument aus. Meldet der Broker zu einem Instrument einen Fehler, handeln die übrigen weiter, und der Lauf endet mit einem Fehler, der das Instrument nennt. Antwortet der Broker dreimal gar nicht, endet ein regulärer Lauf sofort; der Not-Aus verkauft weiter.\n* Fix (Befunde, #632): Ein Bestand, dessen Verkauf wegen geschlossener Börse noch aussteht, gilt nicht mehr als Fehler. Der Order-Abgleich nennt ihn unter „Abbau ausstehend“.\n* Fix (Dashboard, #707): Das angezeigte Kommando setzt Werte mit Leerzeichen in Anführungszeichen und lässt sich unverändert in eine Shell kopieren.\n* Keine Migration. Kind: wie Mutter.\n",
+                "postInstallMessage": "Der erste Start ist absichtlich rot: das Kind ist noch nicht eingerichtet. Das Dashboard zeigt den Pull rot („nicht eingerichtet\"), die Herzschläge handeln nichts.\n\nEinrichten im Dashboard dieser App, ohne Neustart:\n\n1. Seite `/einrichtung`: die gehandelten Konten anhaken (höchstens ein IBKR-Konto), als Mutter-Adresse `https://mpm.cloudron.van-rickelen.com` eintragen, „Speichern\".\n2. Seite `/secrets`: `MPM_MUTTER_TOKEN` mit dem Token von Boris und die Broker-Keys eintragen.\n\nDer nächste Pull zieht dann von der Mutter. Ein IBKR-Konto braucht zusätzlich die Gateway-App; siehe deren Nachricht nach der Installation.\n",
+                "tags": [
+                    "finance",
+                    "trading"
+                ],
+                "mediaLinks": [
+                    "https://raw.githubusercontent.com/ernesta-jbl/mpm-kind-cloudron-versions/main/mpm-kind/icon.png"
+                ],
+                "icon": "file://icon.png",
+                "dockerImage": "container.cloudron.van-rickelen.com/mpm-kind:0.5.2"
+            },
+            "creationDate": "Sat, 26 Dec 2026 06:56:50 GMT",
+            "ts": "Sat, 26 Dec 2026 06:56:50 GMT",
+            "publishState": "published"
         }
     }
 }
